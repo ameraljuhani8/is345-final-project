@@ -1,0 +1,4 @@
+@model items
+<h1>@Model.name</h1>
+@if(!string.IsNullOrEmpty(Model.imgfile)){<img src="~/images/@Model.imgfile" width="220" height="180" alt="@Model.name"/>}
+<p>Description: @Model.description</p><p>Price: @Model.price SAR</p><p>Discount: @Model.discount</p><p>Category: @Model.category</p><p>Quantity: @Model.quantity</p><a asp-action="Index">Back</a>

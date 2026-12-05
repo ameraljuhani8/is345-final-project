@@ -1,0 +1,39 @@
+@model usersaccounts
+@{
+    ViewData["Title"] = "Add Admin";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="text-center mb-3">Add Admin</h3>
+                <hr />
+                <form asp-action="create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="name" class="form-label">Name</label>
+                        <input asp-for="name" class="form-control" placeholder="Enter the username" />
+                        <span asp-validation-for="name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="pass" class="form-label">Password</label>
+                        <input asp-for="pass" type="password" class="form-control" placeholder="Enter the password" />
+                        <span asp-validation-for="pass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="confirmpass" class="form-label">Confirm password</label>
+                        <input asp-for="confirmpass" type="password" class="form-control" placeholder="Repeat the password" />
+                        <span asp-validation-for="confirmpass" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Add</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

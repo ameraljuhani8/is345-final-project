@@ -1,0 +1,39 @@
+@model IEnumerable<IS345Store.Data.ApplicationContext.ReportItem>
+@{
+    ViewData["Title"] = "Orders Report";
+    int grandTotal = Model.Sum(r => r.total);
+}
+
+<h2>Orders Report</h2>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>custname</th>
+            <th>total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.custname</td>
+                <td>@item.total</td>
+                <td><a asp-action="ordersdetail" asp-route-custname="@item.custname">views</a></td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td>All customers</td>
+            <td>@grandTotal</td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">There are no purchases yet.</div>
+}

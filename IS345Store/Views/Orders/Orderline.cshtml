@@ -1,0 +1,28 @@
+@model IEnumerable<orderline>
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h2>Order Details</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>itemname</th>
+            <th>itemquant</th>
+            <th>itemprice</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.itemname</td>
+                <td>@item.itemquant</td>
+                <td>@item.itemprice</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-primary" href="javascript:history.back()">Back to Orders</a>

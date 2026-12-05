@@ -1,0 +1,29 @@
+@model IEnumerable<orders>
+@{
+    Layout = "layoutCustomer";
+    ViewData["Title"] = "My Orders";
+}
+
+<h2>My Orders</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>custname</th>
+            <th>total</th>
+            <th>orderdate</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.custname</td>
+                <td>@item.total</td>
+                <td>@item.orderdate.ToString("dd/MM/yyyy")</td>
+                <td><a asp-action="Orderline" asp-route-orderid="@item.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

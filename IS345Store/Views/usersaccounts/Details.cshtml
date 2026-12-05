@@ -1,0 +1,43 @@
+@model usersaccounts
+@{
+    ViewData["Title"] = "User Details";
+    var cust = ViewBag.Customer as customer;
+}
+
+<h2>User Details</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.name</dd>
+
+    <dt class="col-sm-3">Role</dt>
+    <dd class="col-sm-9">@Model.role</dd>
+
+    <dt class="col-sm-3">Password (encrypted)</dt>
+    <dd class="col-sm-9"><code>@Model.pass</code></dd>
+
+    @if (cust != null)
+    {
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@cust.email</dd>
+
+        <dt class="col-sm-3">Job</dt>
+        <dd class="col-sm-9">@cust.job</dd>
+
+        <dt class="col-sm-3">Gender</dt>
+        <dd class="col-sm-9">@cust.gender</dd>
+
+        <dt class="col-sm-3">Married</dt>
+        <dd class="col-sm-9">@(cust.married ? "Yes" : "No")</dd>
+
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@cust.location</dd>
+    }
+</dl>
+
+<a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+<a class="btn btn-outline-secondary" asp-action="Index">Back to list</a>

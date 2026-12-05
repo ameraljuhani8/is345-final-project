@@ -1,0 +1,40 @@
+@model usersaccounts
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="text-center mb-3">Edit User</h3>
+                <hr />
+                <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input class="form-control" value="@Model.name" readonly />
+                        <div class="form-text">The name cannot be changed because the orders are linked to it.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select asp-for="role" class="form-select">
+                            <option value="admin">admin</option>
+                            <option value="customer">customer</option>
+                        </select>
+                        @Html.ValidationMessage("role", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">New password (leave empty to keep the current one)</label>
+                        <input type="password" name="newpass" class="form-control" placeholder="Enter a new password" />
+                        @Html.ValidationMessage("newpass", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

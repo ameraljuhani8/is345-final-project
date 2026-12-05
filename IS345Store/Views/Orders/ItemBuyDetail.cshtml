@@ -1,0 +1,67 @@
+@model items
+@{
+    Layout = "layoutCustomer";
+    ViewData["Title"] = "Buy";
+}
+
+<div class="card mx-auto" style="max-width: 450px;">
+    <div class="card-body">
+        <h2 class="text-center">Buy</h2>
+        <hr />
+
+        <form asp-action="cartadd" method="post" onsubmit="return checkQuantity()">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <label>Type:</label>
+            <input class="form-control mb-2" value="@Model.name" readonly />
+
+            <label>Price:</label>
+            <input class="form-control mb-2" id="price" value="@Model.price" readonly />
+
+            <label>Item discount:</label>
+            <input class="form-control mb-2" value="@Model.discount" readonly />
+
+            <label>Category:</label>
+            <input class="form-control mb-2" value="@Model.category" readonly />
+
+            @if (!string.IsNullOrEmpty(Model.imgfile))
+            {
+                <img src="~/images/@Model.imgfile" width="150" height="120" alt="@Model.name" class="d-block mb-2" />
+            }
+
+            <label>Quantity in store:</label>
+            <input class="form-control mb-2" id="store" value="@(Model.quantity ?? 0)" readonly />
+
+            <label for="quant">Item quantity:</label>
+            <input class="form-control mb-2" type="number" name="quant" id="quant" value="1" min="1" onchange="showTotal()" />
+
+            <div id="msg" class="fw-bold text-primary mb-2"></div>
+            <div id="err" class="text-danger mb-2">@ViewData["Message"]</div>
+
+            <button type="submit" class="btn btn-success">Buy</button>
+            <a class="btn btn-secondary" asp-action="CatalogueBuy">Back</a>
+        </form>
+    </div>
+</div>
+
+<script>
+    // shows how much the customer needs to pay (price * quantity)
+    function showTotal() {
+        var price = document.getElementById("price").value;
+        var quant = document.getElementById("quant").value;
+        document.getElementById("msg").innerHTML = "you need to pay " + (price * quant).toFixed(1) + " SR";
+    }
+
+    // the quantity must not be more than the quantity in store
+    function checkQuantity() {
+        var quant = Number(document.getElementById("quant").value);
+        var store = Number(document.getElementById("store").value);
+        if (quant < 1 || quant > store) {
+            document.getElementById("err").innerHTML = "Sorry, the quantity in store is not enough";
+            return false;
+        }
+        return true;
+    }
+
+    showTotal();
+</script>

@@ -1,0 +1,20 @@
+@model usersaccounts
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<h2>Delete User</h2>
+<hr />
+
+<div class="alert alert-warning">
+    Are you sure you want to delete the user <strong>@Model.name</strong> (@Model.role)?
+    @if (Model.role == "customer")
+    {
+        <div>The customer information of this user will be deleted too.</div>
+    }
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Confirm delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

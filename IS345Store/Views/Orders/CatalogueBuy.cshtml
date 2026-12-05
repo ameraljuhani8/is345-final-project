@@ -1,0 +1,30 @@
+@model IEnumerable<items>
+@{
+    Layout = "layoutCustomer";
+    ViewData["Title"] = "Catalogue";
+}
+
+<h2>Catalogue</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-header">
+                    <a asp-action="ItemBuyDetail" asp-route-id="@item.Id">@item.name</a>
+                </div>
+                <div class="card-body text-center">
+                    @if (!string.IsNullOrEmpty(item.imgfile))
+                    {
+                        <img src="~/images/@item.imgfile" width="150" height="120" alt="@item.name" />
+                    }
+                    <p class="mt-2 mb-0">@item.price SAR</p>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="ItemBuyDetail" asp-route-id="@item.Id">Buy</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
